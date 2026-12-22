@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+make lint
+make format
+
+git diff --staged --name-only --diff-filter=ACMR -z | xargs -0 -r git --literal-pathspecs add --

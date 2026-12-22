@@ -1,0 +1,28 @@
+{
+  "lineWidth": 200,
+  "indentWidth": 2,
+  "useTabs": false,
+  "newLineKind": "lf",
+  "markdown": {
+    "textWrap": "always"
+  },
+  "yaml": {
+    "printWidth": 200
+  },
+  "shebangs": {
+    "#!/bin/sh": "sh",
+    "#!/bin/bash": "sh",
+    "#!/usr/bin/env bash": "sh"
+  },
+  "excludes": [
+    "**/*.lock"
+  ],
+  "plugins": [
+    "npm:@dprint/json@0.28.3",
+    "npm:@dprint/markdown@0.31.1",
+    "npm:@dprint/toml@0.11.3",
+    "npm:dprint-plugin-yaml@0.6.0",
+    "npm:@dprint/shfmt@0.4.0",
+    "npm:@dprint/dockerfile@0.11.0"
+  ]
+}
