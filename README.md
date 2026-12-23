@@ -10,3 +10,7 @@ PyPI publishing, and MkDocs documentation deployment through GitHub Actions.
 ## Getting Started
 
 See the [Development Guide](md/dev-guide.md) for project setup, development environment, available commands, and tooling.
+
+## Acknowledgments
+
+Originally adapted from Microsoft's [Python Package Template](https://github.com/microsoft/python-package-template).

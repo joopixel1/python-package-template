@@ -8,14 +8,17 @@
 ├── .githooks/           # Git hooks
 ├── .github/             # Repository automation and configuration
 ├── docs/                # Project documentation
+├── md/                  # Development and repository guides
 ├── src/                 # Source code
 ├── tests/               # Unit and integration tests
 ├── .gitignore           # Git ignore rules
 ├── .python-version      # Python version
 ├── dprint.json          # Formatter configuration
+├── LICENSE              # Project license
 ├── Makefile             # Development commands
 ├── mkdocs.yml           # Documentation configuration
 ├── pyproject.toml       # Project and tool configuration
+├── README.md            # Project overview
 └── uv.lock              # Dependency lockfile
 ```
 
@@ -23,14 +26,15 @@
 
 ### Initialize a New Project
 
-After creating a repository from this template:
+1. Create a repository using the GitHub template.
+2. Use a kebab-case repository name (e.g., `my-python-project`).
+3. Wait for the automated initialization workflow to complete.
+4. Update project-specific metadata, dependencies, and documentation as needed.
 
-1. Update the project metadata in `pyproject.toml`.
-2. Rename the source package directory under `src/`.
-3. Update package imports and tests to reflect the new package name.
-4. Update `README.md` and project URLs.
-5. Configure project-specific dependencies.
-6. Regenerate the lockfile using `uv lock`.
+The initialization workflow automatically renames the project and package directories, updates imports and documentation references, and regenerates
+the lockfile.
+
+For more information, see [ci-cd-guide](ci-cd-guide.md).
 
 ### Development Environment
 
@@ -43,7 +47,7 @@ The development environment includes:
 - A non-root `vscode` user.
 - Preconfigured VS Code extensions and editor settings.
 - Automatic formatting on save.
-- Automatic project initialization through `make setup`.
+- Automatic dependency installation and Git hook configuration through `postCreateCommand`.
 
 Project dependencies and development tools are installed into the `.venv` virtual environment, which is automatically added to the development
 environment's PATH.
@@ -54,14 +58,14 @@ The Dev Container configuration is located in `.devcontainer/`.
 
 When working outside the Dev Container, ensure that Git, Make, Python, and uv are installed.
 
-Initialize the project by running:
+Initialize the development environment by running:
 
 ```sh
 git config --local core.hooksPath .githooks
 uv sync
 ```
 
-This command installs the project dependencies and configures the repository's Git hooks.
+These commands configure the repository's Git hooks and install the project dependencies.
 
 ## Makefile Commands
 
@@ -90,13 +94,15 @@ automatically modifying files.
 
 Type checking is performed using Pyright across the configured source and test directories.
 
-For CI-CD guidance, see [ci-cd-guide](ci-cd-guide.md).
+For CI/CD guidance, see [ci-cd-guide](ci-cd-guide.md).
 
 ## Git Hooks
 
 Git hooks are stored in the `.githooks/` directory.
 
-The `make setup` command configures Git to use this directory instead of the default `.git/hooks/` directory.
+The Dev Container's `postCreateCommand` automatically configures Git to use this directory instead of the default `.git/hooks/` directory.
+
+When working outside the Dev Container, configure Git hooks using the command provided in the Manual Setup section.
 
 ### Pre-commit Hook
 
@@ -111,7 +117,7 @@ If linting or formatting fails, the commit is aborted.
 The hook automatically applies supported lint fixes and formatting changes. Avoid partially staging files when committing because the hook stages the
 complete modified files.
 
-For commit message and pull request guidelines, see [git-guide]((git-guide.md)).
+For commit message and pull request guidelines, see [git-guide](git-guide.md).
 
 ## Language Support and Tooling
 
@@ -126,7 +132,7 @@ The development environment provides language support, formatting, and linting f
 | TOML       | Even Better TOML     | dprint    | —      |
 | Markdown   | VS Code built-in     | dprint    | —      |
 | Shell      | Bash IDE             | dprint    | —      |
-| Dockerfile | VS Code built-in     | dprint    | —      |
+| Dockerfile | Container Tools      | dprint    | —      |
 | Makefile   | Make Language Server | mbake     | mbake  |
 
 ### Additional Development Tools
@@ -176,10 +182,10 @@ To add a documentation page:
 
 ### Documentation Commands
 
-| Command           | Description                                            |
-| ----------------- | ------------------------------------------------------ |
-| `make docs-serve` | Preview documentation locally with automatic reloading |
-| `make docs-build` | Build the static documentation website                 |
+| Command           | Description                               |
+| ----------------- | ----------------------------------------- |
+| `make docs-serve` | Preview documentation with live reloading |
+| `make docs-build` | Build the static documentation website    |
 
 Documentation changes should be previewed locally and successfully built before committing.
 
