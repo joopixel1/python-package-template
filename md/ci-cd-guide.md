@@ -19,7 +19,6 @@ It installs dependencies using `uv sync --locked` and executes the following com
 | ------------------- | ------------------- |
 | `make format-check` | Check formatting    |
 | `make lint-check`   | Check linting       |
-| `make type-check`   | Check Python types  |
 | `make test`         | Run tests           |
 | `make build`        | Build the package   |
 | `make docs-build`   | Build documentation |
@@ -152,3 +151,40 @@ Generated website files are hosted by GitHub Pages and are not committed to the 
 | -------------- | -------------------------- |
 | `pypi`         | Trusted Publishing to PyPI |
 | `github-pages` | Documentation deployment   |
+
+## Template Initialization
+
+The initialization workflow automatically configures repositories created from the template.
+
+It performs the following operations:
+
+- Generates the project, package, and display names from the repository name.
+- Renames the source and test package directories.
+- Updates the project name in `pyproject.toml`.
+- Updates Python imports and documentation references.
+- Regenerates `uv.lock`.
+- Removes the initialization workflow.
+- Commits and pushes the changes.
+- Triggers the CI workflow.
+
+### Naming Convention
+
+Repository names must follow kebab-case (e.g., `my-python-project`).
+
+| Component           | Example             |
+| ------------------- | ------------------- |
+| Repository name     | `my-python-project` |
+| Project name        | `my-python-project` |
+| Python package name | `my_python_project` |
+| Display name        | My Python Project   |
+
+### Execution
+
+The workflow runs automatically when a repository is created from the template. It only performs initialization on the default branch and does not
+initialize the original template repository.
+
+If initialization fails, the workflow can be manually triggered from the GitHub Actions tab.
+
+After successful initialization, the workflow removes itself from the generated repository.
+
+No additional repository configuration or credentials are required.

@@ -1,5 +1,5 @@
 {
-  "lineWidth": 200,
+  "lineWidth": 150,
   "indentWidth": 2,
   "useTabs": false,
   "newLineKind": "lf",
@@ -7,7 +7,7 @@
     "textWrap": "always"
   },
   "yaml": {
-    "printWidth": 200
+    "printWidth": 150
   },
   "shebangs": {
     "#!/bin/sh": "sh",

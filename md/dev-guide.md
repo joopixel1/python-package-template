@@ -45,7 +45,8 @@ The development environment includes:
 - Automatic formatting on save.
 - Automatic project initialization through `make setup`.
 
-Project dependencies and development tools are installed into the `.venv` virtual environment, which is automatically added to the development environment's PATH.
+Project dependencies and development tools are installed into the `.venv` virtual environment, which is automatically added to the development
+environment's PATH.
 
 The Dev Container configuration is located in `.devcontainer/`.
 
@@ -56,7 +57,8 @@ When working outside the Dev Container, ensure that Git, Make, Python, and uv ar
 Initialize the project by running:
 
 ```sh
-make setup
+git config --local core.hooksPath .githooks
+uv sync
 ```
 
 This command installs the project dependencies and configures the repository's Git hooks.
@@ -83,11 +85,12 @@ The Makefile provides a consistent interface for common development tasks.
 | `make docs-serve`       | Preview documentation locally                            |
 | `make docs-build`       | Build documentation in strict mode                       |
 
-Formatting and file-specific linting operate on staged files. The `format-check` and `lint-check` commands operate across the project without automatically modifying files.
+Formatting and file-specific linting operate on staged files. The `format-check` and `lint-check` commands operate across the project without
+automatically modifying files.
 
 Type checking is performed using Pyright across the configured source and test directories.
 
-For publishing instructions, see [Publishing](publishing.md).
+For CI-CD guidance, see [ci-cd-guide](ci-cd-guide.md).
 
 ## Git Hooks
 
@@ -105,9 +108,10 @@ The pre-commit hook performs the following operations:
 
 If linting or formatting fails, the commit is aborted.
 
-The hook automatically applies supported lint fixes and formatting changes. Avoid partially staging files when committing because the hook stages the complete modified files.
+The hook automatically applies supported lint fixes and formatting changes. Avoid partially staging files when committing because the hook stages the
+complete modified files.
 
-For commit message and pull request guidelines, see [Commit and Pull Request Conventions](commit-and-pr-conventions.md).
+For commit message and pull request guidelines, see [git-guide]((git-guide.md)).
 
 ## Language Support and Tooling
 
@@ -179,4 +183,4 @@ To add a documentation page:
 
 Documentation changes should be previewed locally and successfully built before committing.
 
-For automated documentation deployment, see [GitHub Automation](github-automation.md).
+For automated documentation deployment, see [ci-cd-guide](ci-cd-guide.md).
