@@ -19,6 +19,8 @@
         "tamasfe.even-better-toml",
         "mads-hartmann.bash-ide-vscode",
         "OwenRumney.make-ls",
+        "ms-azuretools.vscode-containers",
+        "github.vscode-github-actions",
 
         // Formatting and linting
         "charliermarsh.ruff",
@@ -26,12 +28,11 @@
         "eshojaei.mbake-makefile-formatter"
       ],
       "settings": {
+        "chat.disableAIFeatures": true,
         "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
         "editor.formatOnSave": true,
         "editor.rulers": [200],
-        "github.copilot.enable": {
-          "*": false
-        },
+        "mbake.formatOnSave": true,
 
         "[python]": {
           "editor.defaultFormatter": "charliermarsh.ruff",
@@ -47,10 +48,9 @@
           "editor.defaultFormatter": "eshojaei.mbake-makefile-formatter",
           "editor.insertSpaces": false,
           "editor.formatOnSave": false
-        },
-        "mbake.formatOnSave": true
+        }
       }
     }
   },
-  "postCreateCommand": "make setup"
+  "postCreateCommand": "git config --local core.hooksPath .githooks && uv sync"
 }

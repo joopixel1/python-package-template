@@ -1,0 +1,114 @@
+name: Initialize
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  initialize:
+    if: >-
+      github.repository != 'joopixel1/python-package-template' &&
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name == 'workflow_dispatch' || github.event.created)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Rename project
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import keyword
+          from pathlib import Path
+
+          # Get the new project and package names
+          repository = os.environ["GITHUB_REPOSITORY"]
+
+          repo_name = repository.split("/")[-1]
+          project_name = re.sub(r"[-_.]+", "-", repo_name.lower())
+          package_name = project_name.replace("-", "_")
+          display_name = project_name.replace("-", " ").title()
+
+          # Validate the project and package names
+          if (
+              not package_name.isidentifier()
+              or keyword.iskeyword(package_name)
+              or project_name.startswith("-")
+              or project_name.endswith("-")
+          ):
+              raise ValueError("Invalid Python project or package name.")
+                    # Rename package directories
+                    for directory in ("src", "tests"):
+                        old = Path(directory) / "python_package_template"
+                        new = Path(directory) / package_name
+
+              if new.exists():
+                  raise ValueError(f"{new} already exists.")
+
+              old.rename(new)
+
+          # Read project configuration
+          path = Path("pyproject.toml")
+          text = path.read_text()
+
+          if 'name = "python-package-template"' not in text:
+              raise ValueError("Project is not in its original template state.")
+
+          # Update project name
+          text = text.replace(
+              'name = "python-package-template"',
+              f'name = "{project_name}"'
+          )
+
+          path.write_text(text)
+
+          # Update Python imports
+          for directory in ("src", "tests"):
+              for file in Path(directory).rglob("*.py"):
+                  text = file.read_text()
+                  text = text.replace("python_package_template", package_name)
+                  file.write_text(text)
+
+          # Update documentation and package descriptions
+          replacements = {
+              Path("mkdocs.yml"): ("Python Package Template", display_name),
+              Path("README.md"): ("Python Project Template", display_name),
+              Path("docs/api.md"): ("python_package_template", package_name),
+              Path("src") / package_name / "__init__.py": (
+                  "Python Package Template",
+                  display_name
+              ),
+          }
+
+          for file, (old, new) in replacements.items():
+              text = file.read_text()
+              file.write_text(text.replace(old, new))
+          PY
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+
+      - name: Update lockfile
+        run: uv lock
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/initialize.yml
+          git add -A
+          git commit -m "chore(template): initialize project from template"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+
+      - name: Trigger CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref "$GITHUB_REF_NAME"
