@@ -30,7 +30,7 @@ The scope is optional.
 
 A scope identifies the component affected by the change. Scopes are optional and project-specific.
 
-Examples include `api`, `core`, `deps`, `devcontainer`, and `config`.
+Examples include `api`, `core`, `deps`, `devcontainer`, `infra` and `config`.
 
 ### Examples
 

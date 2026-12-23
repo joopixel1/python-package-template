@@ -79,6 +79,16 @@ jobs:
           for file, (old, new) in replacements.items():
             text = file.read_text()
             file.write_text(text.replace(old, new))
+
+          # Remove template-specific documentation sections
+          sections = {
+            Path("README.md"): "## Template Usage",
+            Path("md/ci-cd-guide.md"): "## Template Initialization",
+          }
+
+          for path, heading in sections.items():
+            text = path.read_text().split(f"\n{heading}\n", 1)[0]
+            path.write_text(text.rstrip() + "\n")
           PY
 
       - name: Install uv

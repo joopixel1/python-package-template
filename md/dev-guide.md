@@ -24,18 +24,6 @@
 
 ## Project Setup
 
-### Initialize a New Project
-
-1. Create a repository using the GitHub template.
-2. Use a kebab-case repository name (e.g., `my-python-project`).
-3. Wait for the automated initialization workflow to complete.
-4. Update project-specific metadata, dependencies, and documentation as needed.
-
-The initialization workflow automatically renames the project and package directories, updates imports and documentation references, and regenerates
-the lockfile.
-
-For more information, see [ci-cd-guide](ci-cd-guide.md).
-
 ### Development Environment
 
 The project provides a Dev Container configuration that can be used with VS Code Dev Containers or GitHub Codespaces.
