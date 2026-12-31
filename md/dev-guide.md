@@ -11,6 +11,7 @@
 ├── md/                  # Development and repository guides
 ├── src/                 # Source code
 ├── tests/               # Unit and integration tests
+├── AGENTS.md            # AI agent instructions
 ├── .gitignore           # Git ignore rules
 ├── .python-version      # Python version
 ├── dprint.json          # Formatter configuration
@@ -21,6 +22,15 @@
 ├── README.md            # Project overview
 └── uv.lock              # Dependency lockfile
 ```
+
+## AI-Assisted Development
+
+AI coding assistants must follow the repository's engineering standards and development workflow.
+
+- [AGENTS.md](../AGENTS.md) — AI agent instructions.
+- [Coding Guidelines](coding-guidelines.md) — engineering and Python coding standards.
+
+These instructions apply throughout the repository.
 
 ## Project Setup
 
